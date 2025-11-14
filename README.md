@@ -38,3 +38,6 @@ this is important to verify if my Project fits the criteria.
 10) Now I just added a if to check for each of them.
 
 ## QR-Code
+1) I installed a php qr-code package with the command `composer require simplesoftwareio/simple-qrcode`.
+2) I created a route for the qrcode.
+3) I created a contrller named "QrCodeController" with the command `php artisan make:controller QrCodeController`.
