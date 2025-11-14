@@ -1,22 +1,40 @@
-# Sozialversicherungnummer-Validierungs-Tool
-## Erste Schritte
-1) Ich habe ein Laravel Projekt erstellt mit dem Befehl `composer create laravel/laravel "Name des Projekts"`.
-2) Danach habe ich dem Projekt Livewire hinzugefügt mit dem Befehl `composer require livewire/livewire`.
-3) Nachdem habe ich die Versionen von Livewire und Laravel mir angeschaut mit den Befehlen `composer info livewire/livewire` und `php artisan --version`, damit ich verifizieren kann, dass mein Projekt den Anforderungen entspricht.
-4) Danach habe ich mir Tutorials für Laravel Livewire angeschaut.
-5) Ich habe in einer Tutorial App einpaar Funktionen die Hilfreich wären ausprobiert.
+# Social Security Number Verifying Tool
 
-## Anfang
-1) Ich habe eine Livewire Component erstellt mit dem Befehl `php artisan make:livewire Name der Component`.
-2) Ich habe danach bei dem File "welcome.blade.php" zwischen den `<body>` Tags diese Zeile geschrieben `<livewire: Name der Component/>`.
-3) Ich habe meiner "welcome.blade.php" File ein Tailwindscript hinzugefügt.
-4) Ich habe ein Fomular erstellt und habe dort 2 Input eingefügt.
-5) Mit `wire:model.live` werden "Tool.php" und "tool.blade.php" miteinander verbunden und wenn eine "Rule" gebrochen wird, dann wird es "live" angezeigt.
-6) Ich habe `@error` eingebaut und damit kann ich die Fehler anzeigen.
-7) Ich habe einen Button hinzugefügt mit dem man dann später die Daten in die Datenbank einbauen kann.
-8) Ich habe 2 Variablen erstellt "Birthday" und "Social_Security_Number".
-9) Ich habe Regeln hinzugefügt, damit ich den Anforderungen der Arbeitstellung gerecht werde und habe eine Custom Message erstellt.
+## First Steps
+1) I've created a Laravel Project with the Command `composer create laravel/laravel "Name_Of_The_Project"`.
+2) After that I've added Livewire to the Project with the Command `composer require livewire/livewire`.
+3) After I did that, I verified the version of Livewire and Laravel with the Commands `composer info livewire/livewire` and `php artisan --version`,
+this is important to verify if my Project fits the criteria.
+4) After that I watched some Laravel and Livewire Videos on Youtube.
+5) In a program that I made in a tutorial I tested various things important for the project.
 
+## Beginning
+1) I've created a Livewire component with the command `php artisan make:livewire Name der Component`.
+2) In the file "welcome.blade.php" between the `<body></body>` tags I've added this line of code `<livewire: Name_Of_The_Component/>`.
+3) Addionally I've added a Tailwindscript to the same file.
+4) I've created a Form and added 2 inputs to it.
+5) With `wire:model.live` are the "Tool.php" and "tool.blade.php" Files connected with each other and when a "Rule" is broken, it will be displayed live. 
+6) I've added `@error` to display error messages.
+7) I've added a button to the form to add the social security number to the databank later.
+8) I've created 2 variables called "Birthday" and "Social_Securtiy_Number".
+9) I've added Rules to fit the requirements set by the criteria and added a custom message.
 
+## connecting Database to the Project
+1) In the file ".env" all "#" that are before a "DB_" were removed and and changed the line `DB_Database=laravel` with the name of my database.
+2) I've used "Heidi SQL (MySQL)" for my database and with the command `CREATE DATABASE Name_of_the_Database` I've created the database.
+3) With the command `php artisan migrate` I've added the existing migrations to the database.
 
+## "Prüfziffer - Validierung" or validating check digit
+1) I've researched about the specifics of this system and found a wikipedia article about it.
+[Social Security Number](https://de.wikipedia.org/wiki/Sozialversicherungsnummer)
+2) Then I've made a function called `Add_Social_Security_Number`
+3) In the Form I added a `wire:submit="Name_Of_The_Function"` to submit the data.
+4) I've added a `$this->validate();` to validate.
+5) I've added a `$this->reset(['Social_Security_Number', 'Birthday']);` to empty the input fields in html.
+6) I've added a `@if` and a `@elseif` that contain a `session()` to display the answer of an validation.
+7) The Function to emit that signal is called `Display_Validation` and I created a boolean variable called `$valid`;
+8) I've made a function that does the modulo 11 procedure.
+9) I've made a function that does the Birthday comparision between the birthday and the social security number.
+10) Now I just added a if to check for each of them.
 
+## QR-Code

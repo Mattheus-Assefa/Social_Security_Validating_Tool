@@ -1,10 +1,12 @@
 <div>
-    @if (session('message'))
-        <span class='w-100 py-3 bg-green-300 text-white rounded'> {{ session('message') }} </span>
+    @if (session('valid'))
+        <span class='w-100 py-3 bg-green-300 text-white rounded'> {{ session('valid') }} </span>
+    @elseif (session('invalid'))
+        <span class='w-100 py-3 bg-red-500 text-white rounded'> {{ session('invalid') }} </span>
     @endif
 
-    <form action="">
-        <input class="block rounded border border-gray-100 px-3 py-1 mt-2" wire:model.live="Social_Security_Number" type="text" placeholder="Social Security Number">
+    <form wire:submit="Add_Social_Security_Number" action="">
+        <input class="block rounded border border-gray-100 px-3 py-1 mt-2" wire:model.live="Social_Security_Number" type="textarea" placeholder="Social Security Number">
 
         @error('Social_Security_Number')
             <span class="text-red-500 text-xs">{{ $message }}</span>
