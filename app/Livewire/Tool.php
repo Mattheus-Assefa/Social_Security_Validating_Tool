@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Livewire\Attributes\Rule;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class Tool extends Component
 {
@@ -20,22 +21,47 @@ class Tool extends Component
 
         if($this->Social_Security_Number_vs_Birthday() == false){
             $this->valid = false;
-            $this->reset(['Social_Security_Number', 'Birthday']);
-            $this->Display_Validation();
-            return;
         }
 
         if($this->Modulo_11_Procedure() == false){
             $this->valid = false;
-            $this->reset(['Social_Security_Number', 'Birthday']);
-            $this->Display_Validation();
-            return;
         }
+
+        $this->generate_qr_code();
 
         $this->reset(['Social_Security_Number', 'Birthday']);
 
         $this->Display_Validation();
 
+
+    }
+
+    private function generate_qr_code(){
+        $valid_string = "";
+
+        if($this->valid == true){
+            $valid_string = "successfull";
+        }
+        else{
+            $valid_string = "unsuccessful";
+        }
+
+        // dd($this->Social_Security_Number);
+
+        $qr_string =
+                    "Social Security Number: "
+                    . $this->Social_Security_Number
+                    . "\n Birthday: "
+                    . $this->Birthday
+                    . "\n Validation Timestamp: "
+                    . now()->format('H:i:s')
+                    . "\n Validation Result: "
+                    . strval($valid_string);
+
+        $qrCode = QrCode::size(300)->generate($qr_string);
+
+        compact('qrCode');
+        request()->session()->flash('qrcode', $qrCode);
     }
 
     private function Modulo_11_Procedure(){

@@ -20,4 +20,10 @@
 
         <button class="block rounded px-3 py-1 bg-gray-400 text-white">Add</button>
     </form>
+
+    @if (session('qrcode'))
+        <div style="margin-left: 50px">
+            <span>{{ session('qrcode') }}</span>
+        </div>
+    @endif
 </div>

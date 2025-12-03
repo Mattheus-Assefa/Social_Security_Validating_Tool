@@ -39,5 +39,9 @@ this is important to verify if my Project fits the criteria.
 
 ## QR-Code
 1) I installed a php qr-code package with the command `composer require simplesoftwareio/simple-qrcode`.
-2) I created a route for the qrcode.
-3) I created a contrller named "QrCodeController" with the command `php artisan make:controller QrCodeController`.
+2) I changed the `timezone` from `UTC` to `Europe/Vienna` in the file config/app.php to get accurate timestamps.
+3) I added the function `generate_qr_code` and this is what it does:
+    - creates a string called `valid_string` and gives it the value `successfull` or `unsuccessful` depending on if the variable `valid` is `true` or `false`.
+    - creates a string called `qrCode` combining Social Security Number, Birthday, Validation Timestamp and Validation Result.
+    - creates a QR Code with the data of `qrCode` and with the size of 300
+    - displays the QR Code in `tool.blade.php`
