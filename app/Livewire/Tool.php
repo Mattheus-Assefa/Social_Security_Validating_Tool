@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Models\SVNR;
+use Illuminate\Support\Facades\Date;
 use Livewire\Component;
 use Livewire\Attributes\Rule;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
@@ -9,12 +11,14 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class Tool extends Component
 {
     #[Rule('required|regex:/^[1-9]/|digits:10')]
-    public $Social_Security_Number;
+    public $Social_Security_Number = '';
 
     #[Rule('required|date_format:Y-m-d|before_or_equal:today')]
-    public $Birthday;
+    public $Birthday = '';
 
     private bool $valid = true;
+
+    private $timestamp = '';
 
     public function Add_Social_Security_Number(){
         $this->validate();
@@ -29,6 +33,13 @@ class Tool extends Component
 
         $this->generate_qr_code();
 
+        SVNR::create([
+            'Social_Security_Number' => $this->Social_Security_Number,
+            'Birthday' => $this->Birthday,
+            'Validation' => $this->valid,
+            'timestamp' => $this->timestamp
+        ]);
+
         $this->reset(['Social_Security_Number', 'Birthday']);
 
         $this->Display_Validation();
@@ -38,6 +49,7 @@ class Tool extends Component
 
     private function generate_qr_code(){
         $valid_string = "";
+        $this->timestamp = now()->format('H:i:s');
 
         if($this->valid == true){
             $valid_string = "successfull";
@@ -54,14 +66,17 @@ class Tool extends Component
                     . "\n Birthday: "
                     . $this->Birthday
                     . "\n Validation Timestamp: "
-                    . now()->format('H:i:s')
+                    . $this->timestamp
                     . "\n Validation Result: "
                     . strval($valid_string);
 
         $qrCode = QrCode::size(300)->generate($qr_string);
 
-        compact('qrCode');
-        request()->session()->flash('qrcode', $qrCode);
+        session()->put('redirect_qr', $qrCode);
+
+        $url = route(('qr.show'));
+
+        $this->dispatch('open-new-tab', url: $url);
     }
 
     private function Modulo_11_Procedure(){
