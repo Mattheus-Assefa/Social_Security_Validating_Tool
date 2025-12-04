@@ -45,3 +45,5 @@ this is important to verify if my Project fits the criteria.
     - creates a string called `qrCode` combining Social Security Number, Birthday, Validation Timestamp and Validation Result.
     - creates a QR Code with the data of `qrCode` and with the size of 300
     - displays the QR Code in `tool.blade.php`
+4) Made it so that the QR Code is shown in a new Tab
+5) Made it so that the content of the QR Code is stored in a database.
