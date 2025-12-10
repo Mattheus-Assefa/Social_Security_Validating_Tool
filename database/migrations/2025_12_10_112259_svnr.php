@@ -16,7 +16,7 @@ return new class extends Migration
             $table->timestamps();
             $table->string('Social_Security_Number')->default('');
             $table->string('Birthday')->default('');
-            $table->boolean('Validation')->default(false);
+            $table->string('Validation')->default('');
             $table->string('timestamp')->default('');
         });
     }

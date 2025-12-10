@@ -16,7 +16,9 @@ class Tool extends Component
     #[Rule('required|date_format:Y-m-d|before_or_equal:today')]
     public $Birthday = '';
 
-    private bool $valid = true;
+    private bool $is_valid = true;
+
+    private string $valid = '';
 
     private $timestamp = '';
 
@@ -24,14 +26,21 @@ class Tool extends Component
         $this->validate();
 
         if($this->Social_Security_Number_vs_Birthday() == false){
-            $this->valid = false;
+            $this->is_valid = false;
         }
 
         if($this->Modulo_11_Procedure() == false){
-            $this->valid = false;
+            $this->is_valid = false;
         }
 
         $this->generate_qr_code();
+
+        if($this->is_valid == true){
+            $this->valid = 'valid';
+        }
+        else{
+            $this->valid = 'invalid';
+        }
 
         SVNR::create([
             'Social_Security_Number' => $this->Social_Security_Number,
@@ -51,7 +60,7 @@ class Tool extends Component
         $valid_string = "";
         $this->timestamp = now()->format('H:i:s');
 
-        if($this->valid == true){
+        if($this->is_valid == true){
             $valid_string = "successfull";
         }
         else{
@@ -137,8 +146,8 @@ class Tool extends Component
     }
 
     private function Display_Validation(){
-        if($this->valid == true){
-            request()->session()->flash('valid', 'Valid Social Security Number');
+        if($this->is_valid == true){
+            request()->session()->flash('is_valid', 'Valid Social Security Number');
         }
         else{
             request()->session()->flash('invalid', 'Invalid Social Security Number');

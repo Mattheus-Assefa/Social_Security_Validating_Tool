@@ -8,5 +8,6 @@
 </head>
 <body>
     <livewire:tool/>
+    <livewire:display/>
 </body>
 </html>
