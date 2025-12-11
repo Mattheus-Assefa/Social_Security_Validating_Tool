@@ -33,6 +33,8 @@ class Tool extends Component
             $this->is_valid = false;
         }
 
+
+
         $this->generate_qr_code();
 
         if($this->is_valid == true){
@@ -49,11 +51,9 @@ class Tool extends Component
             'timestamp' => $this->timestamp
         ]);
 
-        $this->reset(['Social_Security_Number', 'Birthday']);
-
         $this->Display_Validation();
 
-
+        $this->reset(['Social_Security_Number', 'Birthday']);
     }
 
     private function generate_qr_code(){
@@ -61,10 +61,10 @@ class Tool extends Component
         $this->timestamp = now()->format('H:i:s');
 
         if($this->is_valid == true){
-            $valid_string = "successfull";
+            $valid_string = "valid";
         }
         else{
-            $valid_string = "unsuccessful";
+            $valid_string = "invalid";
         }
 
         // dd($this->Social_Security_Number);

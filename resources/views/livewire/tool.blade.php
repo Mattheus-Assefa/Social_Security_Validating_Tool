@@ -1,6 +1,6 @@
 <div>
-    @if (session('valid'))
-        <span class='w-100 py-3 bg-green-300 text-white rounded'> {{ session('valid') }} </span>
+    @if (session('is_valid'))
+        <span class='w-100 py-3 bg-green-300 text-white rounded'> {{ session('is_valid') }} </span>
     @elseif (session('invalid'))
         <span class='w-100 py-3 bg-red-500 text-white rounded'> {{ session('invalid') }} </span>
     @endif

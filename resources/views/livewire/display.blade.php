@@ -13,7 +13,7 @@
 
                     <!-- Action column -->
                     <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                        Actions
+                        Create QR Code
                     </th>
                 </tr>
             </thead>
@@ -31,8 +31,8 @@
 
                         <!-- Button column -->
                         <td class="px-4 py-3 whitespace-nowrap">
-                            <button>
-                                <a href="https://www.google.com" target="_blank">Show QR Code</a>
+                            <button class="px-4 py-2 bg-gray-300 text-white rounded hover:bg-gray-500" wire:click="create_qr_code({{ $row->id }})">
+                                Show QR Code
                             </button>
                         </td>
 
