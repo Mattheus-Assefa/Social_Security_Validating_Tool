@@ -47,3 +47,7 @@ this is important to verify if my Project fits the criteria.
     - displays the QR Code in `tool.blade.php`
 4) Made it so that the QR Code is shown in a new Tab
 5) Made it so that the content of the QR Code is stored in a database.
+
+## Tables
+1) I made it so that the user can see the fields that are stored in the database in form of a table on the website.
+2) In each table I made a button to that displays the qr code again.
